@@ -1,0 +1,150 @@
+@page
+@model SchoolManagementSystem.Pages.Parents.DashboardModel
+@{
+    ViewData["Title"] = "Parent Dashboard";
+}
+
+<h2 class="mb-4"><i class="bi bi-speedometer2"></i> Parent Dashboard</h2>
+
+@if (Model.Children.Any())
+{
+    <div class="row">
+        <div class="col-md-12 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="bi bi-people"></i> My Children (@Model.Children.Count)</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        @foreach (var child in Model.Children)
+                        {
+                            <div class="col-md-4 mb-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h6>@child.FirstName @child.LastName</h6>
+                                        <p class="mb-1"><strong>Student Number:</strong> @child.StudentNumber</p>
+                                        <p class="mb-1"><strong>Grade:</strong> Grade @child.Grade</p>
+                                        <p class="mb-2"><strong>Class:</strong> @(child.ClassName ?? "Unassigned")</p>
+                                        <a href="/Parents/MyChild?id=@child.Id" class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-eye"></i> View Profile
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="dashboard-card text-center">
+                <div class="card-icon"><i class="bi bi-exclamation-triangle"></i></div>
+                <div class="card-title">Total Discipline Points</div>
+                <div class="card-value">@Model.TotalDisciplinePoints</div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="dashboard-card text-center">
+                <div class="card-icon"><i class="bi bi-calendar-check"></i></div>
+                <div class="card-title">Attendance (This Month)</div>
+                <div class="card-value">@Model.TotalAttendancePercentage%</div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="dashboard-card text-center">
+                <div class="card-icon"><i class="bi bi-journal-text"></i></div>
+                <div class="card-title">Average Marks</div>
+                <div class="card-value">@Model.TotalAverageMarks.ToString("F1")%</div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="dashboard-card text-center">
+                <div class="card-icon"><i class="bi bi-trophy"></i></div>
+                <div class="card-title">Sports Teams</div>
+                <div class="card-value">@Model.TotalSportsTeams</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="bi bi-exclamation-triangle"></i> Recent Discipline Records</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.RecentDiscipline.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Student</th>
+                                        <th>Offence</th>
+                                        <th>Points</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var record in Model.RecentDiscipline)
+                                    {
+                                        <tr>
+                                            <td>@record.Date.ToString("MMM dd")</td>
+                                            <td>@record.StudentName</td>
+                                            <td>@record.OffenceType</td>
+                                            <td><span class="badge bg-warning">@record.Points</span></td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        <a href="/Parents/Discipline" class="btn btn-sm btn-outline-primary mt-2">View All</a>
+                    }
+                    else
+                    {
+                        <p class="text-muted">No recent discipline records</p>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="bi bi-bell"></i> Notifications</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.Notifications.Any())
+                    {
+                        <div class="list-group">
+                            @foreach (var notification in Model.Notifications)
+                            {
+                                <div class="list-group-item @(notification.IsRead ? "" : "list-group-item-primary")">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">@notification.Title</h6>
+                                        <small>@notification.CreatedAt.ToString("MMM dd")</small>
+                                    </div>
+                                    <p class="mb-1">@notification.Message</p>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted">No notifications</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle"></i> No child linked to your account. Please contact the administrator.
+    </div>
+}
+
+

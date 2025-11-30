@@ -1,0 +1,42 @@
+@page
+@model SchoolManagementSystem.Pages.Parents.SportsModel
+@{
+    ViewData["Title"] = "Sports Participation";
+}
+
+<h2 class="mb-4"><i class="bi bi-trophy"></i> Sports Participation</h2>
+
+@if (Model.Teams.Any())
+{
+    <div class="row">
+                        @foreach (var team in Model.Teams)
+                        {
+                            <div class="col-md-4 mb-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5>@team.TeamName</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <p><strong>Student:</strong> @team.StudentName</p>
+                                        <p><strong>Sport:</strong> @team.Sport</p>
+                                        <p><strong>Age Group:</strong> @team.AgeGroup</p>
+                                        <p><strong>Position:</strong> @(team.Position ?? "N/A")</p>
+                                        <p><strong>Status:</strong> 
+                                            <span class="status-badge status-@(team.Status.ToLower())">
+                                                @team.Status
+                                            </span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> Your child is not currently participating in any sports teams.
+    </div>
+}
+
+

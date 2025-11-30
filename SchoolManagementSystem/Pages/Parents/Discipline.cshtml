@@ -1,0 +1,54 @@
+@page
+@model SchoolManagementSystem.Pages.Parents.DisciplineModel
+@{
+    ViewData["Title"] = "Discipline History";
+}
+
+<h2 class="mb-4"><i class="bi bi-exclamation-triangle"></i> Discipline History</h2>
+
+@if (Model.Records.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Student</th>
+                    <th>Offence Type</th>
+                    <th>Points</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var record in Model.Records)
+                {
+                    <tr>
+                        <td>@record.Date.ToString("MMM dd, yyyy")</td>
+                        <td>@record.StudentName</td>
+                        <td>@record.OffenceType</td>
+                        <td><span class="badge bg-warning">@record.Points</span></td>
+                        <td>@record.Description</td>
+                        <td>
+                            <span class="status-badge status-@(record.Status.ToLower())">
+                                @record.Status
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="mt-3">
+        <p><strong>Total Points (This Month):</strong> <span class="badge bg-danger">@Model.TotalPoints</span></p>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> No discipline records found.
+    </div>
+}
+
+

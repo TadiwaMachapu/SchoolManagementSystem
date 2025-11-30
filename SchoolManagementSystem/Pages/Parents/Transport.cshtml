@@ -1,0 +1,64 @@
+@page
+@model SchoolManagementSystem.Pages.Parents.TransportModel
+@{
+    ViewData["Title"] = "Transport";
+}
+
+<h2 class="mb-4"><i class="bi bi-bus-front"></i> Transport</h2>
+
+@if (Model.Allocations.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Bus Number</th>
+                                        <th>Event</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var allocation in Model.Allocations)
+                                    {
+                                        <tr>
+                                            <td>@allocation.StudentName</td>
+                                            <td>@allocation.BusNumber</td>
+                                            <td>@allocation.EventName</td>
+                                            <td>@allocation.Date.ToString("MMM dd, yyyy")</td>
+                                            <td>
+                                                <span class="status-badge status-@(allocation.ConsentStatus.ToLower())">
+                                                    @allocation.ConsentStatus
+                                                </span>
+                                            </td>
+                                            <td>
+                                                @if (allocation.ConsentStatus == "Pending")
+                                                {
+                                                    <form method="post" style="display: inline;">
+                                                        <input type="hidden" name="allocationId" value="@allocation.Id" />
+                                                        <input type="hidden" name="status" value="Approved" />
+                                                        <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                                                    </form>
+                                                    <form method="post" style="display: inline;">
+                                                        <input type="hidden" name="allocationId" value="@allocation.Id" />
+                                                        <input type="hidden" name="status" value="Declined" />
+                                                        <button type="submit" class="btn btn-sm btn-danger">Decline</button>
+                                                    </form>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> No transport allocations found.
+    </div>
+}
+
+

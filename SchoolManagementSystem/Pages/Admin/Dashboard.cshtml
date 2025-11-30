@@ -1,0 +1,193 @@
+@page
+@model SchoolManagementSystem.Pages.Admin.DashboardModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h2 class="mb-4"><i class="bi bi-graph-up"></i> Admin Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="dashboard-card text-center">
+            <div class="card-icon"><i class="bi bi-people"></i></div>
+            <div class="card-title">Total Students</div>
+            <div class="card-value">@Model.TotalStudents</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="dashboard-card text-center">
+            <div class="card-icon"><i class="bi bi-building"></i></div>
+            <div class="card-title">Classes</div>
+            <div class="card-value">@Model.TotalClasses</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="dashboard-card text-center">
+            <div class="card-icon"><i class="bi bi-exclamation-triangle"></i></div>
+            <div class="card-title">Discipline (This Month)</div>
+            <div class="card-value">@Model.DisciplineThisMonth</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="dashboard-card text-center">
+            <div class="card-icon"><i class="bi bi-trophy"></i></div>
+            <div class="card-title">Active Teams</div>
+            <div class="card-value">@Model.ActiveTeams</div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-bar-chart"></i> Discipline by Offence Type</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="disciplineChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-graph-up-arrow"></i> Discipline Trends (Last 30 Days)</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="disciplineTrendChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-people"></i> Students by Grade</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="gradeChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-trophy"></i> Sports Participation</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="sportsChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Discipline by Offence Type
+        const disciplineCtx = document.getElementById('disciplineChart');
+        if (disciplineCtx) {
+            new Chart(disciplineCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: @Html.Raw(Json.Serialize(Model.OffenceLabels)),
+                    datasets: [{
+                        data: @Html.Raw(Json.Serialize(Model.OffenceCounts)),
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.8)',
+                            'rgba(54, 162, 235, 0.8)',
+                            'rgba(255, 206, 86, 0.8)',
+                            'rgba(75, 192, 192, 0.8)',
+                            'rgba(153, 102, 255, 0.8)',
+                            'rgba(255, 159, 64, 0.8)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true
+                }
+            });
+        }
+
+        // Discipline Trends
+        const trendCtx = document.getElementById('disciplineTrendChart');
+        if (trendCtx) {
+            new Chart(trendCtx, {
+                type: 'line',
+                data: {
+                    labels: @Html.Raw(Json.Serialize(Model.TrendLabels)),
+                    datasets: [{
+                        label: 'Discipline Records',
+                        data: @Html.Raw(Json.Serialize(Model.TrendCounts)),
+                        borderColor: 'rgba(220, 53, 69, 1)',
+                        backgroundColor: 'rgba(220, 53, 69, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Students by Grade
+        const gradeCtx = document.getElementById('gradeChart');
+        if (gradeCtx) {
+            new Chart(gradeCtx, {
+                type: 'bar',
+                data: {
+                    labels: @Html.Raw(Json.Serialize(Model.GradeLabels)),
+                    datasets: [{
+                        label: 'Students',
+                        data: @Html.Raw(Json.Serialize(Model.GradeCounts)),
+                        backgroundColor: 'rgba(52, 152, 219, 0.8)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Sports Participation
+        const sportsCtx = document.getElementById('sportsChart');
+        if (sportsCtx) {
+            new Chart(sportsCtx, {
+                type: 'bar',
+                data: {
+                    labels: @Html.Raw(Json.Serialize(Model.SportLabels)),
+                    datasets: [{
+                        label: 'Players',
+                        data: @Html.Raw(Json.Serialize(Model.SportCounts)),
+                        backgroundColor: 'rgba(40, 167, 69, 0.8)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+}
+
+

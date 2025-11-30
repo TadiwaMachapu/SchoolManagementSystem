@@ -1,0 +1,54 @@
+@page
+@model SchoolManagementSystem.Pages.Classes.IndexModel
+@{
+    ViewData["Title"] = "Classes";
+}
+
+<h2 class="mb-4"><i class="bi bi-building"></i> Classes</h2>
+
+@if (User.IsInRole("Admin"))
+{
+    <div class="mb-3">
+        <a href="/Classes/Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Create Class
+        </a>
+    </div>
+}
+
+<div class="row">
+    @foreach (var classItem in Model.Classes)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>@classItem.Name</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Grade:</strong> @classItem.Grade</p>
+                    <p><strong>Students:</strong> @classItem.StudentCount</p>
+                    <p><strong>Teachers:</strong> @classItem.TeacherCount</p>
+                    <div class="mt-3">
+                        <a href="/Classes/Details?id=@classItem.Id" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-eye"></i> View Details
+                        </a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a href="/Classes/Edit?id=@classItem.Id" class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-pencil"></i> Edit
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Classes.Any())
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> No classes found.
+    </div>
+}
+
+

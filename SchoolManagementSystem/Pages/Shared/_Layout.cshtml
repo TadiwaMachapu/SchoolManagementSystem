@@ -1,0 +1,249 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - School Management System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SchoolManagementSystem.styles.css" asp-append-version="true" />
+</head>
+<body>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="wrapper">
+            <!-- Sidebar -->
+            <nav id="sidebar" class="sidebar">
+                <div class="sidebar-header">
+                    <h3><i class="bi bi-mortarboard-fill"></i> School Management</h3>
+                </div>
+                <ul class="list-unstyled components">
+                    @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+                    {
+                        <li>
+                            <a href="/Teachers/Dashboard">
+                                <i class="bi bi-speedometer2"></i> Dashboard
+                            </a>
+                        </li>
+                    }
+                    @if (User.IsInRole("Parent"))
+                    {
+                        <li>
+                            <a href="/Parents/Dashboard">
+                                <i class="bi bi-speedometer2"></i> Dashboard
+                            </a>
+                        </li>
+                    }
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li>
+                            <a href="/Admin/Dashboard">
+                                <i class="bi bi-graph-up"></i> Admin Dashboard
+                            </a>
+                        </li>
+                    }
+                    <li class="nav-divider">Students</li>
+                    @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+                    {
+                        <li>
+                            <a href="/Students/Index">
+                                <i class="bi bi-people"></i> All Students
+                            </a>
+                        </li>
+                    }
+                    @if (User.IsInRole("Parent"))
+                    {
+                        <li>
+                            <a href="/Parents/MyChild">
+                                <i class="bi bi-person"></i> My Child
+                            </a>
+                        </li>
+                    }
+                    <li class="nav-divider">Classes</li>
+                    @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+                    {
+                        <li>
+                            <a href="/Classes/Index">
+                                <i class="bi bi-building"></i> Classes
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/Classes/Attendance">
+                                <i class="bi bi-calendar-check"></i> Attendance
+                            </a>
+                        </li>
+                    }
+                    <li class="nav-divider">Discipline</li>
+                    @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+                    {
+                        <li>
+                            <a href="/Discipline/Index">
+                                <i class="bi bi-exclamation-triangle"></i> Discipline Records
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/Discipline/Create">
+                                <i class="bi bi-plus-circle"></i> Add Offence
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/Discipline/Reports">
+                                <i class="bi bi-bar-chart"></i> Reports
+                            </a>
+                        </li>
+                    }
+                    @if (User.IsInRole("Parent"))
+                    {
+                        <li>
+                            <a href="/Parents/Discipline">
+                                <i class="bi bi-exclamation-triangle"></i> Discipline History
+                            </a>
+                        </li>
+                    }
+                    <li class="nav-divider">Academics</li>
+                    @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+                    {
+                        <li>
+                            <a href="/Marks/Index">
+                                <i class="bi bi-journal-text"></i> Marks
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/Marks/Create">
+                                <i class="bi bi-plus-circle"></i> Enter Marks
+                            </a>
+                        </li>
+                    }
+                    @if (User.IsInRole("Parent"))
+                    {
+                        <li>
+                            <a href="/Parents/Marks">
+                                <i class="bi bi-journal-text"></i> Academic Marks
+                            </a>
+                        </li>
+                    }
+                    <li class="nav-divider">Sports</li>
+                    @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+                    {
+                        <li>
+                            <a href="/Sports/Teams">
+                                <i class="bi bi-trophy"></i> Teams
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/Sports/Fixtures">
+                                <i class="bi bi-calendar-event"></i> Fixtures
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/Sports/SportsDay">
+                                <i class="bi bi-calendar3"></i> Sports Day
+                            </a>
+                        </li>
+                    }
+                    @if (User.IsInRole("Parent"))
+                    {
+                        <li>
+                            <a href="/Parents/Sports">
+                                <i class="bi bi-trophy"></i> Sports Participation
+                            </a>
+                        </li>
+                    }
+                    <li class="nav-divider">Transport</li>
+                    @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+                    {
+                        <li>
+                            <a href="/Transport/Buses">
+                                <i class="bi bi-bus-front"></i> Buses
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/Transport/Allocations">
+                                <i class="bi bi-list-check"></i> Allocations
+                            </a>
+                        </li>
+                    }
+                    @if (User.IsInRole("Parent"))
+                    {
+                        <li>
+                            <a href="/Parents/Transport">
+                                <i class="bi bi-bus-front"></i> Transport
+                            </a>
+                        </li>
+                    }
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-divider">Administration</li>
+                        <li>
+                            <a href="/Admin/Users">
+                                <i class="bi bi-person-gear"></i> Users
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/Admin/Settings">
+                                <i class="bi bi-gear"></i> Settings
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+
+            <!-- Page Content -->
+            <div id="content" class="content">
+                <!-- Top Navbar -->
+                <nav class="navbar navbar-expand-lg navbar-light bg-light top-navbar">
+                    <div class="container-fluid">
+                        <button type="button" id="sidebarCollapse" class="btn btn-outline-secondary">
+                            <i class="bi bi-list"></i>
+                        </button>
+                        <div class="ms-auto d-flex align-items-center">
+                            <span class="me-3">@User.Identity.Name</span>
+                            <form asp-area="Identity" asp-page="/Account/Logout" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-box-arrow-right"></i> Logout
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Main Content -->
+                <div class="container-fluid p-4">
+                    @RenderBody()
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Public Layout (Login/Register) -->
+        <div class="public-layout-wrapper">
+            <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow">
+                <div class="container">
+                    <a class="navbar-brand" asp-area="" asp-page="/Index">
+                        <i class="bi bi-mortarboard-fill"></i> School Management System
+                    </a>
+                </div>
+            </nav>
+            <div class="container flex-grow-1">
+                <main role="main" class="pb-5">
+                    @RenderBody()
+                </main>
+            </div>
+            <footer class="border-top footer text-muted mt-auto">
+                <div class="container">
+                    &copy; 2025 - School Management System
+                </div>
+            </footer>
+        </div>
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

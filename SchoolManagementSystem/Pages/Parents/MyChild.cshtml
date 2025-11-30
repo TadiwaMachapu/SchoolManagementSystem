@@ -1,0 +1,87 @@
+@page
+@model SchoolManagementSystem.Pages.Parents.MyChildModel
+@{
+    ViewData["Title"] = "My Child";
+}
+
+<h2 class="mb-4"><i class="bi bi-person"></i> My Child</h2>
+
+@if (Model.AllChildren.Count > 1)
+{
+    <div class="mb-3">
+        <div class="btn-group" role="group">
+            @foreach (var child in Model.AllChildren)
+            {
+                <a href="/Parents/MyChild?id=@child.Id" class="btn btn-outline-primary @(Model.Child?.Id == child.Id ? "active" : "")">
+                    @child.FirstName @child.LastName (Grade @child.Grade)
+                </a>
+            }
+        </div>
+    </div>
+}
+
+@if (Model.Child != null)
+{
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Student Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Student Number:</strong> @Model.Child.StudentNumber</p>
+                            <p><strong>Name:</strong> @Model.Child.FirstName @Model.Child.LastName</p>
+                            <p><strong>Date of Birth:</strong> @Model.Child.DateOfBirth.ToString("dd MMM yyyy")</p>
+                            <p><strong>Grade:</strong> Grade @Model.Child.Grade</p>
+                            <p><strong>Class:</strong> @(Model.Child.ClassName ?? "Unassigned")</p>
+                        </div>
+                        <div class="col-md-6">
+                            @if (!string.IsNullOrEmpty(Model.Child.MedicalNotes))
+                            {
+                                <p><strong>Medical Notes:</strong></p>
+                                <p>@Model.Child.MedicalNotes</p>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.Child.EmergencyContactName))
+                            {
+                                <p><strong>Emergency Contact:</strong></p>
+                                <p>@Model.Child.EmergencyContactName<br />
+                                @Model.Child.EmergencyContactPhone</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Quick Links</h5>
+                </div>
+                <div class="card-body">
+                    <a href="/Parents/Discipline" class="btn btn-outline-warning w-100 mb-2">
+                        <i class="bi bi-exclamation-triangle"></i> Discipline History
+                    </a>
+                    <a href="/Parents/Marks" class="btn btn-outline-success w-100 mb-2">
+                        <i class="bi bi-journal-text"></i> Academic Marks
+                    </a>
+                    <a href="/Parents/Sports" class="btn btn-outline-info w-100 mb-2">
+                        <i class="bi bi-trophy"></i> Sports Participation
+                    </a>
+                    <a href="/Parents/Transport" class="btn btn-outline-primary w-100">
+                        <i class="bi bi-bus-front"></i> Transport
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle"></i> No child linked to your account. Please contact the administrator.
+    </div>
+}
+
+

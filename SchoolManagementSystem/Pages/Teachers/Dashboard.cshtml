@@ -1,0 +1,162 @@
+@page
+@model SchoolManagementSystem.Pages.Teachers.DashboardModel
+@{
+    ViewData["Title"] = "Teacher Dashboard";
+}
+
+<h2 class="mb-4"><i class="bi bi-speedometer2"></i> Teacher Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="dashboard-card text-center">
+            <div class="card-icon"><i class="bi bi-people"></i></div>
+            <div class="card-title">My Students</div>
+            <div class="card-value">@Model.StudentCount</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="dashboard-card text-center">
+            <div class="card-icon"><i class="bi bi-building"></i></div>
+            <div class="card-title">My Classes</div>
+            <div class="card-value">@Model.ClassCount</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="dashboard-card text-center">
+            <div class="card-icon"><i class="bi bi-exclamation-triangle"></i></div>
+            <div class="card-title">Discipline (This Week)</div>
+            <div class="card-value">@Model.DisciplineCount</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="dashboard-card text-center">
+            <div class="card-icon"><i class="bi bi-calendar-event"></i></div>
+            <div class="card-title">Upcoming Fixtures</div>
+            <div class="card-value">@Model.UpcomingFixtures</div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-exclamation-triangle"></i> Recent Discipline Records</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.RecentDiscipline.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Offence</th>
+                                    <th>Points</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var record in Model.RecentDiscipline)
+                                {
+                                    <tr>
+                                        <td>@record.StudentName</td>
+                                        <td>@record.OffenceType</td>
+                                        <td><span class="badge bg-warning">@record.Points</span></td>
+                                        <td>@record.RecordedAt.ToString("MMM dd")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted">No recent discipline records</p>
+                }
+                <a href="/Discipline/Create" class="btn btn-primary btn-sm mt-2">
+                    <i class="bi bi-plus-circle"></i> Add Discipline Record
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-bar-chart"></i> Attendance Overview (This Week)</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="attendanceChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-list-check"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-2">
+                        <a href="/Classes/Attendance" class="btn btn-outline-primary w-100">
+                            <i class="bi bi-calendar-check"></i> Take Attendance
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="/Marks/Create" class="btn btn-outline-success w-100">
+                            <i class="bi bi-journal-plus"></i> Enter Marks
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="/Discipline/Create" class="btn btn-outline-warning w-100">
+                            <i class="bi bi-exclamation-triangle"></i> Record Discipline
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="/Sports/Fixtures" class="btn btn-outline-info w-100">
+                            <i class="bi bi-calendar-event"></i> View Fixtures
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Attendance Chart
+        const ctx = document.getElementById('attendanceChart');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: @Html.Raw(Json.Serialize(Model.AttendanceLabels)),
+                    datasets: [{
+                        label: 'Present',
+                        data: @Html.Raw(Json.Serialize(Model.AttendancePresent)),
+                        backgroundColor: 'rgba(40, 167, 69, 0.8)'
+                    }, {
+                        label: 'Absent',
+                        data: @Html.Raw(Json.Serialize(Model.AttendanceAbsent)),
+                        backgroundColor: 'rgba(220, 53, 69, 0.8)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+}
+
+

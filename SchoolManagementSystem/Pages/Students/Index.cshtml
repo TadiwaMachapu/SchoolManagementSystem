@@ -1,0 +1,128 @@
+@page
+@model SchoolManagementSystem.Pages.Students.IndexModel
+@{
+    ViewData["Title"] = "Students";
+}
+
+<h2 class="mb-4"><i class="bi bi-people"></i> Students</h2>
+
+<div class="search-filter-bar">
+    <div class="row">
+        <div class="col-md-4">
+            <input type="text" id="searchInput" class="form-control" placeholder="Search students..." onkeyup="filterTable('searchInput', 'studentsTable')" />
+        </div>
+        <div class="col-md-3">
+            <select class="form-select" id="gradeFilter" onchange="filterTable('searchInput', 'studentsTable')">
+                <option value="">All Grades</option>
+                @for (int i = 1; i <= 7; i++)
+                {
+                    <option value="@i">Grade @i</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select class="form-select" id="classFilter" onchange="filterTable('searchInput', 'studentsTable')">
+                <option value="">All Classes</option>
+                @foreach (var className in Model.ClassNames)
+                {
+                    <option value="@className">@className</option>
+                }
+            </select>
+        </div>
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="col-md-2">
+                <a href="/Students/Create" class="btn btn-primary w-100">
+                    <i class="bi bi-plus-circle"></i> Add Student
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover" id="studentsTable">
+        <thead>
+            <tr>
+                <th>Student Number</th>
+                <th>Name</th>
+                <th>Grade</th>
+                <th>Class</th>
+                <th>Parent</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var student in Model.Students)
+            {
+                <tr>
+                    <td>@student.StudentNumber</td>
+                    <td>@student.FirstName @student.LastName</td>
+                    <td>Grade @student.Grade</td>
+                    <td>@(student.ClassName ?? "Unassigned")</td>
+                    <td>@(student.ParentName ?? "N/A")</td>
+                    <td>
+                        <a href="/Students/Details?id=@student.Id" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-eye"></i> View
+                        </a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a href="/Students/Edit?id=@student.Id" class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-pencil"></i> Edit
+                            </a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Students.Any())
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> No students found.
+    </div>
+}
+
+@section Scripts {
+    <script>
+        function filterTable(inputId, tableId) {
+            const input = document.getElementById(inputId);
+            const filter = input.value.toUpperCase();
+            const gradeFilter = document.getElementById('gradeFilter').value;
+            const classFilter = document.getElementById('classFilter').value;
+            const table = document.getElementById(tableId);
+            const tr = table.getElementsByTagName("tr");
+
+            for (let i = 1; i < tr.length; i++) {
+                const td = tr[i].getElementsByTagName("td");
+                let txtValue = '';
+                let gradeValue = '';
+                let classValue = '';
+                
+                if (td.length > 0) {
+                    for (let j = 0; j < td.length; j++) {
+                        if (td[j]) {
+                            txtValue += td[j].textContent || td[j].innerText;
+                            if (j === 2) gradeValue = td[j].textContent || td[j].innerText;
+                            if (j === 3) classValue = td[j].textContent || td[j].innerText;
+                        }
+                    }
+                }
+                
+                const matchesSearch = txtValue.toUpperCase().indexOf(filter) > -1;
+                const matchesGrade = !gradeFilter || gradeValue.includes(gradeFilter);
+                const matchesClass = !classFilter || classValue.includes(classFilter);
+                
+                if (matchesSearch && matchesGrade && matchesClass) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+}
+
+

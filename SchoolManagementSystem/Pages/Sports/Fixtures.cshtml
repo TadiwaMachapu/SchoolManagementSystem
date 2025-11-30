@@ -1,0 +1,63 @@
+@page
+@model SchoolManagementSystem.Pages.Sports.FixturesModel
+@{
+    ViewData["Title"] = "Sports Fixtures";
+}
+
+<h2 class="mb-4"><i class="bi bi-calendar-event"></i> Sports Fixtures</h2>
+
+@if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+{
+    <div class="mb-3">
+        <a href="/Sports/CreateFixture" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Create Fixture
+        </a>
+    </div>
+}
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Team</th>
+                <th>Opponent</th>
+                <th>Venue</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var fixture in Model.Fixtures)
+            {
+                <tr>
+                    <td>@fixture.MatchDate.ToString("MMM dd, yyyy")</td>
+                    <td>@fixture.TeamName</td>
+                    <td>@fixture.OpponentSchool</td>
+                    <td>@fixture.Venue</td>
+                    <td>@fixture.MatchTime.ToString(@"hh\:mm")</td>
+                    <td>
+                        <span class="status-badge status-@(fixture.Status.ToLower())">
+                            @fixture.Status
+                        </span>
+                    </td>
+                    <td>
+                        <a href="/Sports/FixtureDetails?id=@fixture.Id" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-eye"></i> View
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Fixtures.Any())
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> No fixtures found.
+    </div>
+}
+
+
